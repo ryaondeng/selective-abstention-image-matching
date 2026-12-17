@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this evaluation protocol or code, please cite the accompanying manuscript."
+title: "Selective Abstention in Learned Image Matching: An Empirical Evaluation Under Degradation, Scene Correlation, and Cross-Modal Shifts"
+type: software
+authors:
+  - family-names: Deng
+    given-names: Yu
+    affiliation: "School of Computer Science and Engineering, Nanjing University of Science and Technology"
+  - family-names: Cai
+    given-names: Yunfei
+    email: cyf@njust.edu.cn
+    affiliation: "School of Computer Science and Engineering, Nanjing University of Science and Technology"
+license: MIT

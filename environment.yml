@@ -1,0 +1,29 @@
+name: d2r
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.3.*
+  - torchvision
+  - pytorch-cuda=12.1
+  - numpy<2.1
+  - pip:
+      - opencv-contrib-python>=4.9
+      - kornia>=0.7
+      - kornia-moons
+      - scikit-learn
+      - scipy
+      - statsmodels
+      - matplotlib
+      - seaborn
+      - pandas
+      - pyyaml
+      - tqdm
+      - pytest
+      # Unified learned matcher wrapper library
+      - git+https://github.com/GrumpyZhou/image-matching-models.git
+      # PoseLib for MAGSAC++ homography estimation
+      - poselib

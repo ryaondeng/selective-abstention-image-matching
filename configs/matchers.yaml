@@ -1,0 +1,26 @@
+# 匹配器注册表（protocol §1）。适配实现见 d2r/matchers/__init__.py 的说明。
+# weights_path 由部署方在服务器上填写（SERVER_SETUP.md §3）；sha256 下载后回填并锁定。
+
+smoke:
+  - name: efficient_loftr
+    type: semi-dense
+    weights_path: null        # AUTHOR_INPUT_NEEDED（服务器路径）
+    weights_sha256: null      # 下载后回填
+    note: "官方 outdoor 权重，冻结"
+  - name: lightglue_superpoint
+    type: sparse
+    weights_path: null
+    weights_sha256: null
+    note: "SuperPoint + LightGlue 官方权重"
+  - name: tiny_roma
+    type: dense
+    weights_path: null
+    weights_sha256: null
+    note: "RoMa 官方 tiny 权重（稠密对照，显存最紧）"
+
+full_extra:
+  - name: loftr
+  - name: xfeat
+  - name: xoftr
+  - name: minima_eloftr
+  - name: superglue_superpoint

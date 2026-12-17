@@ -1,0 +1,18 @@
+# 退化协议（protocol §8）：只施加在缩放后的 query 图（img0），参数锁定。
+# 每类 3 档强度；混合模式随机串联 2-3 种。随机种子逐对记录，保证可复现。
+
+gaussian_noise:
+  sigma: [0.039, 0.098, 0.196]   # 对应 10/25/50 (0-255 尺度)，已归一化到 [0,1]
+motion_blur:
+  kernel_length: [9, 17, 31]
+  angle: uniform_0_180
+low_light:
+  gamma: [1.5, 2.2, 3.0]
+jpeg:
+  quality: [50, 30, 10]
+low_resolution:
+  scale: [0.5, 0.25, 0.125]
+mixed:
+  n_ops: [2, 3]
+  order: random
+seed: 42
