@@ -14,7 +14,7 @@ Official code, pre-specified protocol indices, and frozen evaluation results for
 This repository provides a reusable empirical evaluation protocol for pair-level confidence calibration and statistically controlled selective abstention in learned image matching (`LightGlue+SuperPoint`, `tiny-RoMa`, and `MINIMA-LightGlue`) across three benchmarks:
 
 1. **HPatches (Viewpoint sequences, 29 test scenes)**: Pair-level confidence calibration under clean images and five synthetic degradations (Gaussian noise, motion blur, low light, JPEG compression, low resolution).
-2. **DOTA (937 test scenes, 80 pairs/scene, 17 scene-shared degradations)**: Confirmatory comparison of per-pair Clopper–Pearson fixed-sequence testing (**CP**, not conformal prediction) versus scene-level cluster bootstrap (**CB**), plus budget sensitivity ($n_T \in \{19, 29, 58, 116\}$), pairs-per-scene sensitivity ($m \in \{5, 80\}$), and heuristic baselines.
+2. **DOTA (937 test scenes, 80 pairs/scene, 17 scene-shared degradations)**: Confirmatory comparison of per-pair Clopper–Pearson fixed-sequence testing (**CP**, not conformal prediction) versus scene-level cluster bootstrap (**CB**), plus budget sensitivity ($n_T \in \{19, 29, 58, 116\}$), pairs-per-scene sensitivity ($m \in \{5, 20, 40, 80\}$), and heuristic baselines.
 3. **LLVIP (Infrared–visible pairs & same-modality probes)**: Cross-modal feasibility under proxy ground truth ($\tau \in \{3, 5, 10\}$ px) and calibration-shift decomposition.
 
 ---
@@ -27,7 +27,7 @@ This repository provides a reusable empirical evaluation protocol for pair-level
 ├── d2r/                      # Core Python package (calibration, degradation, geometry, matchers, metrics)
 ├── data/index/               # Pre-specified dataset pair indices and stratified HPatches split
 ├── results/
-│   ├── tables/               # Six frozen JSON outputs backing all paper tables and figures
+│   ├── tables/               # Nine frozen JSON outputs backing Tables 4–10 and Figs. 2–6
 │   └── raw/                  # Gzip-compressed DOTA per-pair evaluation CSVs (for Fig. 4)
 ├── scripts/
 │   ├── verify_frozen_summary.py   # Offline verification of key reported metrics from frozen JSONs
@@ -38,6 +38,8 @@ This repository provides a reusable empirical evaluation protocol for pair-level
 ├── CITATION.cff              # Machine-readable citation metadata
 └── LICENSE                   # MIT License
 ```
+
+*(Note: Frozen JSON outputs and core source modules retain original study comments/audit metadata so that frozen numbers remain directly traceable to the original evaluation runs.)*
 
 ---
 

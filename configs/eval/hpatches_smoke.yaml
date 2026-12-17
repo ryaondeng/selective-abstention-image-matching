@@ -1,32 +1,32 @@
-# W1 smoke 评测配置（protocol §9 V1 的最小版本；SERVER_SETUP.md §4 的跑通判据）
+# HPatches viewpoint-sequence evaluation configuration
 
 run:
   dataset: hpatches
   index: data/index/hpatches.jsonl
   split_file: data/index/splits/hpatches_seed42.json
-  split: cal              # smoke 阶段用校准划分调试；正式出数一律 test（protocol §2.2）
-  seeds: [0]              # 正式实验改 [0, 1, 2]（protocol §7）
-  degradation: null       # V1 阶段先跑干净 + configs/degradation.yaml 各单类
+  split: cal
+  seeds: [0]
+  degradation: null
 
-matchers: [efficient_loftr, lightglue_superpoint, tiny_roma]
+matchers: [lightglue_superpoint, tiny_roma]
 
 preprocess:
-  resize_long_edge: 1024  # protocol §4，锁定
+  resize_long_edge: 1024
   color: rgb
 
 geometry:
   homography:
-    method: usac_magsac   # protocol §5，锁定
+    method: usac_magsac
     threshold_px: 3.0
     confidence: 0.9999
     max_iters: 10000
 
 metrics:
-  - homography_auc        # AUC@{1,3,5}px
-  - mma                   # MMA@3px
-  - ece                   # n_bins in {10, 15, 20}
-  - risk_coverage         # AURC + selective risk @0.8/0.9 coverage
+  - homography_auc
+  - mma
+  - ece
+  - risk_coverage
 
 output:
   root: results
-  run_id: auto            # {date}_{config_hash}（protocol §10）
+  run_id: auto

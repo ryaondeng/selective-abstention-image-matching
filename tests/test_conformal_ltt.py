@@ -16,8 +16,8 @@ R1 审核（2026-11-18）修正：R(q) 是**总体**量，合成数据下有解�
 抽样噪声 sd≈0.011，会把满足率拉低约 6 个点，与保证本身无关）。
 
 运行：
-    python d2-reliability/tests/test_conformal_ltt.py       # 直接跑
-    pytest d2-reliability/tests/test_conformal_ltt.py       # 或用 pytest
+    python tests/test_conformal_ltt.py       # 直接跑
+    pytest tests/test_conformal_ltt.py       # 或用 pytest
 """
 from __future__ import annotations
 

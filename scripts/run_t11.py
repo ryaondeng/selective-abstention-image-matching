@@ -4,7 +4,7 @@
 **定义、判据、参数、写法全部以预注册为准，本脚本只实现，不决定**：
     pre-specified-llvip-protocol
 
-阶段（在 d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+阶段（在  下，PYTHONIOENCODING=utf-8）：
     --selftest                         不读真实数据（含与 run_t7.select_all / T7.run_cell 的逐项等价检查）
     --synthetic [--R n]                用合成总体走通 main + secondary（输出带 _SYNTHETIC，不得入论文）
     --check-only --run … ×4            只做守卫与输入检查，不算任何指标
@@ -50,15 +50,15 @@ from d2r.metrics.auroc import auroc  # noqa: E402
 from d2r.metrics.risk_coverage import aurc, cap_error, risk_coverage_curve, selective_risk_at_coverage  # noqa: E402
 
 PREREG = "pre-specified-llvip-protocol"
-ME = "d2-reliability/scripts/run_t11.py"
-ME7 = "d2-reliability/scripts/run_t7.py"
-ME9 = "d2-reliability/scripts/run_t9.py"
-MATCH_SCRIPT = "d2-reliability/scripts/run_t11_match.py"
+ME = "scripts/run_t11.py"
+ME7 = "scripts/run_t7.py"
+ME9 = "scripts/run_t9.py"
+MATCH_SCRIPT = "scripts/run_t11_match.py"
 GUARDED = [
-    "d2-reliability/scripts/t11_llvip_index.py",
+    "scripts/t11_llvip_index.py",
     MATCH_SCRIPT,
     ME,
-    "d2-reliability/data/index/llvip_t11.jsonl",
+    "data/index/llvip_t11.jsonl",
 ]
 T7_SCRIPT_SHA = T9.T7_SCRIPT_SHA
 T7_MAIN_SHA = T9.T7_MAIN_SHA

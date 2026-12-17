@@ -15,7 +15,7 @@
 索引是唯一权威记录：每行写 y0、x0、sc、新尺寸、s、尝试次数与 H_w（Python repr 可无损读回），
 匹配脚本与分析脚本只读索引里的 H_w，不重新生成（B2 第 4 条）。
 
-用法（d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+用法（ 下，PYTHONIOENCODING=utf-8）：
     python scripts/t17_dota_index.py --selftest
     python scripts/t17_dota_index.py --dev
     python scripts/t17_dota_index.py --test
@@ -50,7 +50,7 @@ TEST_MAIN = os.path.join(IDX_DIR, "t17_test_main.jsonl")
 TEST_TWIN = os.path.join(IDX_DIR, "t17_test_twin.jsonl")
 TEST_E9 = os.path.join(IDX_DIR, "t17_test_e9.jsonl")
 FROZEN = os.path.join(ROOT, "configs", "t17_frozen.json")
-FROZEN_REL = "d2-reliability/configs/t17_frozen.json"
+FROZEN_REL = "configs/t17_frozen.json"
 
 CROP = 960
 CONDS = ("clean", "gaussian_noise:0", "gaussian_noise:1", "gaussian_noise:2", "motion_blur:0", "motion_blur:1",
@@ -335,7 +335,7 @@ def serialize_index(rows, meta_extra) -> bytes:
         for c in comp:
             del c["s_max"]
     meta = dict(meta=dict(
-        script="d2-reliability/scripts/t17_dota_index.py", prereg=PREREG, crop=CROP, n_rows=len(rows), design=designs.pop(),
+        script="scripts/t17_dota_index.py", prereg=PREREG, crop=CROP, n_rows=len(rows), design=designs.pop(),
         s_max=(smax.pop() if len(smax) == 1 else None),
         seed_rule='int(sha256(("t17pair|"+pair_id).encode()).hexdigest()[:16],16) -> np.random.default_rng；a,b,v=rng.random()；'
                   '角：rng.uniform(-1,1,size=(4,2))，cp = c + s*(u*960.0)，s = s_max*v，凸性 = 4 个叉积同号且非零，至多 200 次',
@@ -432,7 +432,7 @@ def dev_stage(check_only=False):
     pdata = serialize_index(pilot_rows, dict(stage="pilot", candidates=list(S_CANDIDATES), m=M_PILOT,
                                               n_scenes=len(pilot_sc)))
     manifest = dict(
-        script="d2-reliability/scripts/t17_dota_index.py", prereg=PREREG, n_dev=N_DEV,
+        script="scripts/t17_dota_index.py", prereg=PREREG, n_dev=N_DEV,
         excluded=dict(
             t17a_recomputed=sorted(a_re), t17b_recomputed=sorted(b_re), t17a_recorded=sorted(a_rec),
             t17b_recorded={m: v for m, v in b_rec.items()}, union=sorted(excluded), n_union=len(excluded),

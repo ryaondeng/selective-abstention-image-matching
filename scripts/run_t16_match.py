@@ -17,7 +17,7 @@ T11 的 4 份 pairs.csv 只读复用，不重跑。
 **纪律**：终端与日志只打印进度、耗时与异常数，不打印也不汇总任何误差、违约率或 AUC。
 本脚本不提供「只跑几对」的调试开关：正式运行之前，LLVIP 上不得运行 MINIMA，也不得运行 irir。
 
-用法（在 d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+用法（在  下，PYTHONIOENCODING=utf-8）：
     python scripts/run_t16_match.py --selftest
     python scripts/run_t16_match.py --check-weights            # 只算权重文件的 sha256，与 `17` §3 的值比较
     python scripts/run_t16_match.py --check-only
@@ -48,8 +48,8 @@ import run_t11_match as M11  # noqa: E402
 import t11_llvip_index as IDX  # noqa: E402
 
 PREREG = "pre-specified-minima-protocol"
-ME = "d2-reliability/scripts/run_t16_match.py"
-ME_ANALYSIS = "d2-reliability/scripts/run_t16.py"
+ME = "scripts/run_t16_match.py"
+ME_ANALYSIS = "scripts/run_t16.py"
 MINIMA_WEIGHTS_SHA = "bd981be2f5e8cdab120bb0380d132bf7d2ec20cd61499f92f283660bf2f5b126"
 MATCHERS = ("minima_lightglue", "lightglue_superpoint", "tiny_roma")
 CONDITIONS = ("xmod", "same", "irir")
@@ -57,10 +57,10 @@ RUNS = (("minima_lightglue", "xmod"), ("minima_lightglue", "same"), ("minima_lig
         ("lightglue_superpoint", "irir"), ("tiny_roma", "irir"))                        # `17` §3
 # 复用的脚本在 T11 运行时的 SHA256（`06` §18、`16` 的复核提示词）
 T11_SCRIPT_SHA = {
-    "d2-reliability/scripts/run_t11_match.py": "7b20466ae59a412c9b4097eebdb5491289911c761d5ac7cf0574b743b1a92b57",
-    "d2-reliability/scripts/t11_llvip_index.py": "bc5dbc865d5426df4a5e6e042bdc8864893a191b96516077a8d5d76c70e49b83",
-    "d2-reliability/scripts/run_t11.py": "7ddd87bb4f79e83fd1b91cfd4b73e052f786ef5759bb6d689d6757471ec0bdfa",
-    "d2-reliability/scripts/run_t7.py": "a5b1c81e83576c2854d498d6b0933df48f080507d7de96f41cafe41e39e9e2c3",
+    "scripts/run_t11_match.py": "7b20466ae59a412c9b4097eebdb5491289911c761d5ac7cf0574b743b1a92b57",
+    "scripts/t11_llvip_index.py": "bc5dbc865d5426df4a5e6e042bdc8864893a191b96516077a8d5d76c70e49b83",
+    "scripts/run_t11.py": "7ddd87bb4f79e83fd1b91cfd4b73e052f786ef5759bb6d689d6757471ec0bdfa",
+    "scripts/run_t7.py": "a5b1c81e83576c2854d498d6b0933df48f080507d7de96f41cafe41e39e9e2c3",
 }
 
 

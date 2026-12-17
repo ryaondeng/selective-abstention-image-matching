@@ -4,7 +4,7 @@
 **定义、判据、参数、写法全部以预注册为准，本脚本只实现，不决定**：
     pre-specified-dota-protocol（含变更 1 的 B1–B13）
 
-阶段（在 d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+阶段（在  下，PYTHONIOENCODING=utf-8）：
     --selftest                         不读真实数据（含与 run_t7.select_all 的逐项等价检查、COND_T、冻结的 S1、选择规则、G2b 档位）
     --synthetic [--R n]                用合成总体走通 pilot 之外的全部阶段（输出带 _SYNTHETIC，不得入论文）
     --stage pilot     --run pilot <匹配器> <run_id> ×2        只算 §3 第 2 条的量 + B4 的选择频率；写 configs/t17_frozen.json
@@ -48,18 +48,18 @@ from d2r.calibration.split_conformal import default_min_kept  # noqa: E402
 from d2r.metrics.risk_coverage import aurc, cap_error  # noqa: E402
 
 PREREG = IDX.PREREG
-ME = "d2-reliability/scripts/run_t17.py"
+ME = "scripts/run_t17.py"
 ME_MATCH = M17.ME
 ME_IDX = M17.ME_IDX
-GUARD_FILES = [ME, ME_MATCH, ME_IDX, "d2-reliability/data/index/t17_dev_manifest.json"]
-LIB_PATHS = ["d2-reliability/d2r/calibration", "d2-reliability/d2r/analysis", "d2-reliability/d2r/degradation",
-             "d2-reliability/configs/degradation.yaml"]
+GUARD_FILES = [ME, ME_MATCH, ME_IDX, "data/index/t17_dev_manifest.json"]
+LIB_PATHS = ["d2r/calibration", "d2r/analysis", "d2r/degradation",
+             "configs/degradation.yaml"]
 # T11 运行时的脚本 SHA256（`06` §18、复核提示词）：本脚本 import 它们，不得改动
 REUSED_SHA = {
-    "d2-reliability/scripts/run_t7.py": T9.T7_SCRIPT_SHA,
-    "d2-reliability/scripts/run_t11.py": "7ddd87bb4f79e83fd1b91cfd4b73e052f786ef5759bb6d689d6757471ec0bdfa",
-    "d2-reliability/scripts/run_t11_match.py": "7b20466ae59a412c9b4097eebdb5491289911c761d5ac7cf0574b743b1a92b57",
-    "d2-reliability/scripts/t11_llvip_index.py": "bc5dbc865d5426df4a5e6e042bdc8864893a191b96516077a8d5d76c70e49b83",
+    "scripts/run_t7.py": T9.T7_SCRIPT_SHA,
+    "scripts/run_t11.py": "7ddd87bb4f79e83fd1b91cfd4b73e052f786ef5759bb6d689d6757471ec0bdfa",
+    "scripts/run_t11_match.py": "7b20466ae59a412c9b4097eebdb5491289911c761d5ac7cf0574b743b1a92b57",
+    "scripts/t11_llvip_index.py": "bc5dbc865d5426df4a5e6e042bdc8864893a191b96516077a8d5d76c70e49b83",
 }
 T9_COMMIT = T11.T9_COMMIT
 
@@ -148,7 +148,7 @@ def guard(stage, need_frozen=True):
     if not b9 or b9 != _git("rev-parse", f"{T9_COMMIT}:{T9.ME}").stdout.strip():
         raise SystemExit(f"守卫失败：run_t9.py 与提交 {T9_COMMIT} 中的不同")
     _committed_clean(T9.ME)
-    st = _git("status", "--porcelain", "--", "d2-reliability/d2r", "d2-reliability/scripts", "d2-reliability/configs").stdout.strip()
+    st = _git("status", "--porcelain", "--", "d2r", "scripts", "configs").stdout.strip()
     if st:
         raise SystemExit(f"守卫失败：d2r、scripts 或 configs 下有未提交的改动：\n{st}")
     pc_ = _git("log", "-1", "--format=%H", "--", PREREG).stdout.strip()
@@ -1371,7 +1371,7 @@ def selftest():
         globals()["_tables_dir"] = old_td
 
     # 12 常量
-    check("守卫常量：复用脚本 SHA 与 T9 记录的 T7 一致", REUSED_SHA["d2-reliability/scripts/run_t7.py"] == T9.T7_SCRIPT_SHA)
+    check("守卫常量：复用脚本 SHA 与 T9 记录的 T7 一致", REUSED_SHA["scripts/run_t7.py"] == T9.T7_SCRIPT_SHA)
     check("COND_INDEX 覆盖 17 个条件与 twin_clean", len(COND_INDEX) == 18 and COND_INDEX["twin_clean"] == 17)
     print("\n" + ("自检全部通过" if ok_all else "自检有失败项"))
     return ok_all

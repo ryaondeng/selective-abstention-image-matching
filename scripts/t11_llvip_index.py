@@ -12,10 +12,10 @@
     * 每个选中帧生成合成单应 H_w（§2.4），写入索引；
     * 嵌套子集标记：in_m20 = (j % 4 == 0)，in_m5 = (j % 16 == 0)。
 
-用法（仓库根或 d2-reliability/ 下都可以）：
-    PYTHONIOENCODING=utf-8 python d2-reliability/scripts/t11_llvip_index.py            # 写索引
-    PYTHONIOENCODING=utf-8 python d2-reliability/scripts/t11_llvip_index.py --check    # 只检查已有索引与重新生成的一致
-索引：d2-reliability/data/index/llvip_t11.jsonl（随脚本一起提交；第一行是 meta 行）。
+用法（仓库根或  下都可以）：
+    PYTHONIOENCODING=utf-8 python scripts/t11_llvip_index.py            # 写索引
+    PYTHONIOENCODING=utf-8 python scripts/t11_llvip_index.py --check    # 只检查已有索引与重新生成的一致
+索引：data/index/llvip_t11.jsonl（随脚本一起提交；第一行是 meta 行）。
 """
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def build_rows(zip_path: str = ZIP):
 
 def serialize(rows) -> bytes:
     meta = dict(meta=dict(
-        script="d2-reliability/scripts/t11_llvip_index.py", prereg="pre-specified-llvip-protocol",
+        script="scripts/t11_llvip_index.py", prereg="pre-specified-llvip-protocol",
         m=M, width=W, height=H, s_max=S_MAX, min_gap=MIN_GAP, rounding="half_up_integer: (2*j*(N-1)+79)//158",
         n_rows=len(rows), n_prefixes=len({r["prefix"] for r in rows}),
         seed_rule='int(sha256(("t11H|"+pair_id).encode()).hexdigest()[:16],16) -> np.random.default_rng',

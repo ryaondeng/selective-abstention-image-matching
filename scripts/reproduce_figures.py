@@ -175,7 +175,7 @@ def fig4(main, sec, out):
         ax.set_xticklabels([str(n) for n in ns])
         ax.minorticks_off()
         ax.set_ylim(0.5, 1.0)
-        ax.set_xlabel(r"calibration scenes $n_T$")
+        ax.set_xlabel(r"calibration scenes $n_T$ (log scale)")
         ax.set_title(NAMES[mt], loc="left", fontsize=9.5)
     axes[0].set_ylabel("empirical satisfaction rate")
     axes[1].legend(loc="lower right", fontsize=8)

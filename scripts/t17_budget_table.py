@@ -2,7 +2,7 @@
 """T17 校准预算表（描述性，只读已有结果 JSON；不重跑任何东西，不改任何判据）。
 
 n_T = 29 取主分析（R = 1000，min_scenes = 15）；n_T = 19、58、116 取 E10（R = 500，min_scenes = ⌈n_T / 2⌉）。
-用法（在 d2-reliability/ 下）：python scripts/t17_budget_table.py <t17_main.json> <t17_secondary.json>
+用法（在  下）：python scripts/t17_budget_table.py <t17_main.json> <t17_secondary.json>
 """
 import json
 import sys

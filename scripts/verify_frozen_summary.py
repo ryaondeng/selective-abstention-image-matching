@@ -19,7 +19,9 @@ def load(name: str):
 def main():
     g1 = load("g1_20261119-121404.json")
     t11 = load("t11_main_20261121-183256.json")
+    t11_sec = load("t11_secondary_20261121-185746.json")
     t16 = load("t16_main_20261122-144658.json")
+    t16_sec = load("t16_secondary_20261122-144734.json")
     t17_main = load("t17_main_20261123-103735.json")
     t17_sec = load("t17_secondary_20261123-105410.json")
 
@@ -29,12 +31,31 @@ def main():
         lo, hi = s["ece_w10_ci"]
         print(f"  {mt:22s} | ECE_w10 = {s['ece_w10']:.3f} [{lo:.3f}, {hi:.3f}]")
 
-    print("\n=== 2. LLVIP Cross-Modal Overall Violation Rates (tau=5 px, Table 5) ===")
+    print("\n=== 2. LLVIP Cross-Modal Main & Delta-ECE (tau=5 px, alpha=0.20, Table 5) ===")
     for mt in ("lightglue_superpoint", "tiny_roma"):
         v = t11["population"][f"{mt}/xmod"]["viol_rate"]
-        print(f"  {mt:22s} | viol_rate = {v:.3f}")
+        s0 = t11["cells"][f"{mt}/xmod"]["S0"]
+        d3 = t11_sec["C1"][mt]["main_3px"]["delta_ece_w10"]
+        d5 = t11_sec["C1"][mt]["sensitivity_5px"]["delta_ece_w10"]
+        print(
+            f"  {mt:22s} | viol={v:.3f} | CB/CPg/CP abst={s0['cb']['abst']:.3f}/{s0['cpg']['abst']:.3f}/{s0['cp']['abst']:.3f} "
+            f"| dECE(3/5px)=+{d3:.3f}/+{d5:.3f}"
+        )
     vm = t16["population"]["minima_lightglue/xmod"]["viol_rate"]
-    print(f"  {'minima_lightglue':22s} | viol_rate = {vm:.3f}")
+    ms0 = t16["cells"]["minima_lightglue/xmod/alpha0.20"]["S0"]
+    md3 = t16_sec["C1"]["by_matcher"]["minima_lightglue"]["pairs"]["xmod-same|3px"]["delta"]
+    md5 = t16_sec["C1"]["by_matcher"]["minima_lightglue"]["pairs"]["xmod-same|5px"]["delta"]
+    print(
+        f"  {'minima_lightglue':22s} | viol={vm:.3f} | CB/CPg/CP abst={ms0['cb']['abst']:.3f}/{ms0['cpg']['abst']:.3f}/{ms0['cp']['abst']:.3f} "
+        f"| dECE(3/5px)=+{md3:.3f}/+{md5:.3f}"
+    )
+
+    print("\n=== 2b. LLVIP tau=10 px Sensitivity (Table 6) ===")
+    for mt in ("lightglue_superpoint", "tiny_roma"):
+        cb10 = t11_sec["E2"][f"{mt}/xmod"]["10.0"]["S0"]["cb"]
+        print(f"  {mt:22s} | CB sat={cb10['sat']:.3f} | CB abst={cb10['abst']:.3f} | CB cov={cb10['cov']:.3f}")
+    mcb10 = t16_sec["F1"]["10.0"]["S0"]["cb"]
+    print(f"  {'minima_lightglue':22s} | CB sat={mcb10['sat']:.3f} | CB abst={mcb10['abst']:.3f} | CB cov={mcb10['cov']:.3f}")
 
     print("\n=== 3. DOTA Main Confirmatory Design (n_T=29, R=1000, Table 7) ===")
     for mt in ("lightglue_superpoint", "tiny_roma"):

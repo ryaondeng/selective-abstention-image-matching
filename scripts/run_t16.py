@@ -5,7 +5,7 @@
     pre-specified-minima-protocol（含变更 1 的 M1–M6）
     沿用 pre-specified-llvip-protocol 的冻结协议（方法、判据、参数）
 
-阶段（在 d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+阶段（在  下，PYTHONIOENCODING=utf-8）：
     --selftest                         合成数据 + T11 的 4 份已有 pairs.csv（只用来复现 T11 已发表的数）
     --synthetic [--R n]                用合成输入走通 main 与 secondary（输出带 _SYNTHETIC，不得入论文）
     --stage main      --run … ×5       §5、§6.1、§6.2、M3、F4、F5
@@ -74,7 +74,7 @@ T11_RUNS = {
     ("tiny_roma", "xmod"): ("t11_tiny_roma_xmod_20261121-181952", "0f0b5f78a0aef27d"),
     ("tiny_roma", "same"): ("t11_tiny_roma_same_20261121-182532", "b7dd222d61b97d29"),
 }
-T11_FILES = {   # 相对 d2-reliability/，sha256 前 16 位
+T11_FILES = {   # 相对 ，sha256 前 16 位
     "main": ("results/tables/t11_main_20261121-183256.json", "bbe78cf5db8f3130"),
     "secondary": ("results/tables/t11_secondary_20261121-185746.json", "65fa611a9edee135"),
     "e10": ("results/tables/t11_e10_20261121-180851.json", "82bcc05936b3bfeb"),
@@ -138,7 +138,7 @@ def guard():
     b9 = _git("rev-parse", f"HEAD:{T11.ME9}").stdout.strip()
     if not b9 or b9 != _git("rev-parse", f"{T11.T9_COMMIT}:{T11.ME9}").stdout.strip():
         raise SystemExit(f"守卫失败：run_t9.py 与提交 {T11.T9_COMMIT} 中的不同")
-    st = _git("status", "--porcelain", "--", "d2-reliability/d2r", "d2-reliability/scripts").stdout.strip()
+    st = _git("status", "--porcelain", "--", "d2r", "scripts").stdout.strip()
     if st:
         raise SystemExit(f"守卫失败：d2r 或 scripts 下有未提交的改动：\n{st}")
     mj = None

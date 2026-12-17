@@ -19,7 +19,7 @@
 **纪律**：终端与日志只打印进度、耗时与异常数，不打印也不汇总任何误差、违约率或 AUC；误差只写进 pairs.csv。
 本脚本没有「只跑几对」的开关。自检只用合成图与内存 zip。
 
-用法（d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+用法（ 下，PYTHONIOENCODING=utf-8）：
     python scripts/run_t17_match.py --selftest
     python scripts/run_t17_match.py --check-only --set pilot
     python scripts/run_t17_match.py --set pilot --matcher lightglue_superpoint
@@ -52,9 +52,9 @@ import run_t11_match as M11  # noqa: E402  只用其运行登记与技术失败�
 import t17_dota_index as IDX  # noqa: E402
 
 PREREG = IDX.PREREG
-ME = "d2-reliability/scripts/run_t17_match.py"
-ME_IDX = "d2-reliability/scripts/t17_dota_index.py"
-ME_ANALYSIS = "d2-reliability/scripts/run_t17.py"
+ME = "scripts/run_t17_match.py"
+ME_IDX = "scripts/t17_dota_index.py"
+ME_ANALYSIS = "scripts/run_t17.py"
 MATCHERS = ("lightglue_superpoint", "tiny_roma")
 SETS = {   # 集合 → (索引文件, 是否需要冻结)
     "pilot": (IDX.PILOT, False),
@@ -290,7 +290,7 @@ def guard(set_name: str):
             raise SystemExit(f"守卫失败：{p} 尚未提交，拒绝运行")
         if _git("diff", "--quiet", "HEAD", "--", p).returncode != 0:
             raise SystemExit(f"守卫失败：{p} 相对 HEAD 有未提交的改动，拒绝运行")
-    st = _git("status", "--porcelain", "--", "d2-reliability/d2r", "d2-reliability/scripts", "d2-reliability/configs").stdout.strip()
+    st = _git("status", "--porcelain", "--", "d2r", "scripts", "configs").stdout.strip()
     if st:
         raise SystemExit(f"守卫失败：d2r、scripts 或 configs 下有未提交的改动：\n{st}")
     meta, _rows = IDX.load_index(idx_path)

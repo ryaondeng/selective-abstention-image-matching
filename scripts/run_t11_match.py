@@ -13,7 +13,7 @@
 本脚本不提供「只跑几对」的调试开关：正式运行之前，LLVIP 上不得运行任何匹配器。
 自检只用合成数据与 HPatches 校准集（开发数据）。
 
-用法（在 d2-reliability/ 下，PYTHONIOENCODING=utf-8）：
+用法（在  下，PYTHONIOENCODING=utf-8）：
     python scripts/run_t11_match.py --selftest            # 单应方向、合成匹配、索引一致性；不读 LLVIP 图像
     python scripts/run_t11_match.py --check-hpatches      # HPatches 校准集 5 张图的同模态 warp + LightGlue（可打印误差）
     python scripts/run_t11_match.py --check-only          # 只做守卫
@@ -45,12 +45,12 @@ sys.path.insert(0, ROOT)
 import t11_llvip_index as IDX  # noqa: E402
 
 PREREG = "pre-specified-llvip-protocol"
-ME = "d2-reliability/scripts/run_t11_match.py"
+ME = "scripts/run_t11_match.py"
 GUARDED = [
-    "d2-reliability/scripts/t11_llvip_index.py",
-    "d2-reliability/scripts/run_t11_match.py",
-    "d2-reliability/scripts/run_t11.py",
-    "d2-reliability/data/index/llvip_t11.jsonl",
+    "scripts/t11_llvip_index.py",
+    "scripts/run_t11_match.py",
+    "scripts/run_t11.py",
+    "data/index/llvip_t11.jsonl",
 ]
 MATCHERS = ("lightglue_superpoint", "tiny_roma")
 MODALITIES = ("xmod", "same")
@@ -130,7 +130,7 @@ def guard():
             raise SystemExit(f"守卫失败：{p} 尚未提交，拒绝运行")
         if _git("diff", "--quiet", "HEAD", "--", p).returncode != 0:
             raise SystemExit(f"守卫失败：{p} 相对 HEAD 有未提交的改动，拒绝运行")
-    st = _git("status", "--porcelain", "--", "d2-reliability/d2r", "d2-reliability/scripts").stdout.strip()
+    st = _git("status", "--porcelain", "--", "d2r", "scripts").stdout.strip()
     if st:
         raise SystemExit(f"守卫失败：d2r 或 scripts 下有未提交的改动：\n{st}")
     return (_git("log", "-1", "--format=%H", "--", PREREG).stdout.strip(),
